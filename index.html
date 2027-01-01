@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart GK Academy - सामान्य ज्ञान सीखें और रोज़ाना क्विज़ खेलें।">
+  <title>Smart GK Academy | सीखो और आगे बढ़ो</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">S</span><span>Smart <b>GK Academy</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="मेन्यू खोलें">☰</button>
+    <nav id="mainNav">
+      <a href="#home">होम</a><a href="#about">हमारे बारे में</a><a href="#subjects">विषय</a><a href="#quiz">क्विज़</a><a href="#contact">संपर्क</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">ज्ञान ही असली ताकत है</span>
+        <h1>सीखो आज,<br><span>जीतो कल!</span></h1>
+        <p>सामान्य ज्ञान को आसान और मज़ेदार तरीके से सीखें। रोज़ नए सवालों का अभ्यास करें और अपनी तैयारी बेहतर बनाएं।</p>
+        <div class="hero-actions"><a class="btn primary" href="#quiz">क्विज़ शुरू करें</a><a class="btn ghost" href="#subjects">विषय देखें</a></div>
+      </div>
+      <div class="hero-card">
+        <div class="orbit">🧠</div>
+        <div class="mini-stat"><strong>रोज़ अभ्यास</strong><span>हर दिन कुछ नया सीखें</span></div>
+        <div class="floating-book">📚</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>5+</strong><span>मुख्य विषय</span></div><div><strong>10</strong><span>अभ्यास प्रश्न</span></div><div><strong>100%</strong><span>सीखने का जुनून</span></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading"><span class="eyebrow">हमारा उद्देश्य</span><h2>पढ़ाई बने आसान</h2><p>Smart GK Academy पर आपका स्वागत है। यहाँ आप सामान्य ज्ञान के महत्वपूर्ण विषयों को पढ़ सकते हैं और छोटे क्विज़ से अपना ज्ञान जाँच सकते हैं।</p></div>
+      <div class="feature-grid">
+        <article class="feature"><span>🎯</span><h3>लक्ष्य पर ध्यान</h3><p>नियमित अभ्यास से अपनी तैयारी को मजबूत बनाएं।</p></article>
+        <article class="feature"><span>📖</span><h3>आसान सीखना</h3><p>महत्वपूर्ण विषयों को सरल भाषा में समझें।</p></article>
+        <article class="feature"><span>🏆</span><h3>खुद को परखें</h3><p>क्विज़ हल करें और अपना स्कोर तुरंत देखें।</p></article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="subjects">
+      <div class="section-heading"><span class="eyebrow">क्या सीखेंगे?</span><h2>हमारे मुख्य विषय</h2><p>अपनी GK तैयारी के लिए इन विषयों से शुरुआत करें।</p></div>
+      <div class="subject-grid">
+        <article class="subject"><span>🇮🇳</span><h3>भारतीय सामान्य ज्ञान</h3><p>भारत का इतिहास, संस्कृति और महत्वपूर्ण तथ्य।</p></article>
+        <article class="subject"><span>🌍</span><h3>भूगोल</h3><p>देश, राजधानी, नदियाँ, पर्वत और दुनिया।</p></article>
+        <article class="subject"><span>🏛️</span><h3>राजव्यवस्था</h3><p>संविधान, संसद और नागरिक व्यवस्था।</p></article>
+        <article class="subject"><span>🔬</span><h3>विज्ञान</h3><p>विज्ञान के बुनियादी और रोचक तथ्य।</p></article>
+        <article class="subject"><span>📜</span><h3>इतिहास</h3><p>भारत और विश्व की प्रमुख ऐतिहासिक घटनाएँ।</p></article>
+        <article class="subject"><span>📰</span><h3>करंट अफेयर्स</h3><p>समसामयिक घटनाओं पर नियमित नज़र रखें।</p></article>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="section-heading"><span class="eyebrow">अपना ज्ञान जाँचें</span><h2>छोटा GK क्विज़</h2><p>सही विकल्प चुनें। अंत में आपका स्कोर दिखेगा।</p></div>
+      <div class="quiz-box">
+        <div class="quiz-top"><span id="questionCount">प्रश्न 1 / 5</span><span class="quiz-tag">प्रैक्टिस टेस्ट</span></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <h3 id="questionText">भारत की राजधानी क्या है?</h3>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div class="quiz-controls"><button class="btn primary" id="nextBtn" disabled>अगला प्रश्न</button><button class="btn ghost small" id="restartBtn">फिर से शुरू करें</button></div>
+        <div id="result" class="result hidden"></div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact"><div><span class="eyebrow">आज ही शुरुआत करें</span><h2>हर दिन थोड़ा सीखें,<br>हर दिन आगे बढ़ें।</h2><p>सुझाव या सवाल हो तो हमें संदेश भेजें।</p></div><a class="btn light" href="mailto:your-email@example.com?subject=Smart%20GK%20Academy%20Query">ईमेल करें</a></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">S</span><span>Smart <b>GK Academy</b></span></a><p>© <span id="year"></span> Smart GK Academy. सभी अधिकार सुरक्षित।</p><a href="#home">ऊपर जाएँ ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
