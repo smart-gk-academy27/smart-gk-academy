@@ -1,3 +1,4 @@
+
 const questions = [
   {
     q: "भारत की राजधानी क्या है?",
@@ -28,6 +29,7 @@ const questions = [
 
 let current = 0;
 let score = 0;
+let answered = false;
 
 const questionText = document.getElementById("questionText");
 const answers = document.getElementById("answers");
@@ -37,10 +39,38 @@ const feedback = document.getElementById("feedback");
 const next = document.getElementById("nextBtn");
 const result = document.getElementById("result");
 
+// मोबाइल मेन्यू
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// साल अपने आप अपडेट होगा
+const year = document.getElementById("year");
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
+
+// प्रश्न दिखाना
 function renderQuestion() {
   const item = questions[current];
-  count.textContent = `प्रश्न ${current + 1} / 5`;
-  progress.style.width = `${(current + 1) * 20}%`;
+  answered = false;
+
+  count.textContent = `प्रश्न ${current + 1} / ${questions.length}`;
+  progress.style.width = `${((current + 1) / questions.length) * 100}%`;
+
   questionText.textContent = item.q;
   answers.innerHTML = "";
   feedback.textContent = "";
@@ -51,45 +81,68 @@ function renderQuestion() {
     btn.className = "answer";
     btn.textContent = choice;
 
-    btn.onclick = () => {
-      score += index === item.correct ? 1 : 0;
-      feedback.textContent = index === item.correct
-        ? "बिल्कुल सही! 🎉"
-        : "सही उत्तर: " + item.a[item.correct];
+    btn.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+
+      if (index === item.correct) {
+        score++;
+        feedback.textContent = "बिल्कुल सही! 🎉";
+      } else {
+        feedback.textContent =
+          "गलत उत्तर! सही जवाब: " + item.a[item.correct];
+      }
 
       [...answers.children].forEach((b, i) => {
         b.disabled = true;
-        if (i === item.correct) b.classList.add("correct");
-        else if (i === index) b.classList.add("wrong");
+
+        if (i === item.correct) {
+          b.classList.add("correct");
+        } else if (i === index) {
+          b.classList.add("wrong");
+        }
       });
 
       next.disabled = false;
-    };
+    });
 
     answers.appendChild(btn);
   });
 }
 
-next.onclick = () => {
+// अगला प्रश्न
+next.addEventListener("click", () => {
+  if (!answered) return;
+
   current++;
 
   if (current < questions.length) {
     renderQuestion();
   } else {
-    questionText.textContent = "क्विज़ पूरा हुआ!";
+    questionText.textContent = "क्विज़ पूरा हुआ! 🎉";
     answers.innerHTML = "";
     feedback.textContent = "";
-    result.textContent = `आपका स्कोर: ${score} / 5`;
+
+    count.textContent = "टेस्ट पूरा हुआ";
+    progress.style.width = "100%";
+
+    result.textContent =
+      `आपका स्कोर: ${score} / ${questions.length}`;
+
     result.classList.remove("hidden");
     next.disabled = true;
   }
-};
+});
 
-document.getElementById("restartBtn").onclick = () => {
+// दोबारा शुरू करें
+document.getElementById("restartBtn").addEventListener("click", () => {
   current = 0;
   score = 0;
+  answered = false;
+
   result.classList.add("hidden");
   renderQuestion();
-};
+});
 
+// शुरुआत
 renderQuestion();
